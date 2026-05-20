@@ -5,6 +5,8 @@ WORKDIR /app
 # Copiar pom.xml primero para aprovechar la caché de capas de Docker.
 # Si las dependencias no cambian, Maven no las descarga en builds siguientes.
 COPY pom.xml .
+COPY mvnw .
+COPY .mvn .mvn
 RUN ./mvnw dependency:go-offline -q 2>/dev/null || mvn dependency:go-offline -q
 
 COPY src ./src
